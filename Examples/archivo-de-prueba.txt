@@ -1,0 +1,1 @@
+Archivo de prueba para comprobar el arrastre desde Finder a la página local de Chrome.

@@ -1,0 +1,10 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Prueba de DragFront</title>
+<style>body{font:20px system-ui;background:#17222d;color:#eef5fb;margin:8vh auto;max-width:760px}#zona{border:3px dashed #7cb9e8;border-radius:20px;padding:80px 35px;text-align:center;margin-top:40px}#zona.over{background:#294458}h1{font-size:34px}p{line-height:1.5}</style>
+<h1>Prueba local de DragFront</h1><p>Desde Finder, arrastrá <b>archivo-de-prueba.txt</b> al ícono de Chrome en el Dock. Cuando esta ventana pase al frente, continuá hasta el recuadro y soltá.</p>
+<div id="zona">Soltá aquí el archivo</div><p id="resultado">Todavía no se recibió ningún archivo.</p>
+<p>Esta página no envía datos ni lee el contenido del archivo.</p>
+<script>const zona=document.querySelector('#zona'),resultado=document.querySelector('#resultado');
+for(const tipo of ['dragenter','dragover'])zona.addEventListener(tipo,e=>{e.preventDefault();zona.classList.add('over')});
+zona.addEventListener('dragleave',()=>zona.classList.remove('over'));
+zona.addEventListener('drop',e=>{e.preventDefault();zona.classList.remove('over');resultado.textContent='✓ Recibido: '+Array.from(e.dataTransfer.files).map(f=>f.name).join(', ')});
+</script></html>
